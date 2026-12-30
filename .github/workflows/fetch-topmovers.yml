@@ -1,4 +1,13 @@
 
+# ===== GANDHIS.CO — GitHub Actions: Fetch Top Movers =====
+# Runs automatically on weekdays. You never edit this file.
+#
+# Run 1: 4:00 PM IST — right after market close (fresh data)
+# Run 2: 9:30 PM IST — after settlement (final prices)
+#
+# To restart after a pause: Go to GitHub → Actions tab →
+# "Fetch Top Movers" → "Run workflow" → click green button
+
 name: Fetch Top Movers
 
 on:
