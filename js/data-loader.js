@@ -603,7 +603,6 @@ async function loadMarketData() {
       console.log("Gandhis: Top Movers date set to: " + firstCell);
       moversText = moversLines.slice(1).join("\n");
     }
-    }
 
     var moversRows = parseCSV(moversText);
     console.log("Gandhis: Got " + moversRows.length + " top movers rows");
