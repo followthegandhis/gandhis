@@ -594,19 +594,14 @@ async function loadMarketData() {
     // [BUG FIX v8] Extract date from first line if present
     // v7 had: moversLines.split(",") — calling .split on an array (crash)
     // Fixed: use moversLines[0] to get the first line string
-    var moversLines = moversText.trim().split("\n");
-    if (moversLines.length > 0) {
-      var firstLine = moversLines[0].split(",")[0].trim().replace(/"/g, "");
-      // Check if first line is a date header (contains year + middot)
-      if (firstLine.indexOf("20") > -1 && firstLine.indexOf("\u00b7") > -1) {
-        var tmDateEl = document.querySelector(".tm-date");
-        if (tmDateEl) {
-          tmDateEl.textContent = firstLine;
-          console.log("Gandhis: Top Movers date set to: " + firstLine);
-        }
-        // Remove the date header line before parsing CSV
-        moversText = moversLines.slice(1).join("\n");
-      }
+   var moversLines = moversText.trim().split("\n");
+    var firstCell = moversLines[0].split(",")[0].trim().replace(/"/g, "");
+    var tmDateEl = document.querySelector(".tm-date");
+    if (tmDateEl && firstCell.length > 5) {
+      tmDateEl.textContent = firstCell;
+      console.log("Gandhis: Top Movers date set to: " + firstCell);
+      moversText = moversLines.slice(1).join("\n");
+    }
     }
 
     var moversRows = parseCSV(moversText);
