@@ -594,7 +594,8 @@ async function loadMarketData() {
     // [BUG FIX v8] Extract date from first line if present
     // v7 had: moversLines.split(",") — calling .split on an array (crash)
     // Fixed: use moversLines[0] to get the first line string
-   var moversLines = moversText.trim().split("\n");
+   // Extract date from row 1 before parsing
+    var moversLines = moversText.trim().split("\n");
     var firstCell = moversLines[0].split(",")[0].trim().replace(/"/g, "");
     var tmDateEl = document.querySelector(".tm-date");
     if (tmDateEl && firstCell.length > 5) {
@@ -617,14 +618,20 @@ async function loadMarketData() {
 }
 
 
-// ---- INIT ----
-document.addEventListener("DOMContentLoaded", function () {
-  // Show page + set language immediately
+// ---- INIT (v7 — works on fresh load, cached load, and mobile) ----
+function gandhisInit() {
   if (typeof go === 'function') go('brief');
   if (typeof setLang === 'function') setLang('en');
-  // Load live data after short delay
   setTimeout(loadMarketData, 800);
-});
+}
+
+// If DOM already loaded (script arrived late), run immediately
+// Otherwise, wait for DOMContentLoaded
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", gandhisInit);
+} else {
+  gandhisInit();
+}
 
 // ---- MANUAL REFRESH ----
 window.refreshGandhisData = loadMarketData;
