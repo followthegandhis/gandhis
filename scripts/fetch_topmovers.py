@@ -1,16 +1,20 @@
 
 """
-GANDHIS.CO — Automated Top Movers Fetcher (v5)
+GANDHIS.CO — Automated Top Movers Fetcher (v6)
 Primary: NSE India API (accurate, auto-updated constituents)
 Fallback: Yahoo Finance (improved accuracy)
 Writes top 3 gainers + 3 losers per index to Google Sheets
 Includes: advances, declines, total per index
 Auto-updates: Crude Oil + USD/INR in Indices tab
+
+YOU NEVER EDIT THIS FILE for daily updates.
+It runs automatically via GitHub Actions (fetch-topmovers.yml).
 """
 
 import json
 import os
 import time
+import urllib.parse
 import requests
 import gspread
 from google.oauth2.service_account import Credentials
@@ -35,7 +39,7 @@ NSE_INDICES = [
     "NIFTY REALTY",
 ]
 
-# Display names for your website (what data-loader.js expects)
+# Display names for the website (what data-loader.js expects)
 DISPLAY_NAMES = {
     "NIFTY 50": "NIFTY 50",
     "NIFTY MIDCAP 100": "NIFTY MIDCAP",
@@ -51,7 +55,9 @@ DISPLAY_NAMES = {
 }
 
 
-# ---- NSE INDIA FETCHER (PRIMARY) ----
+# ============================================================
+# NSE INDIA FETCHER (PRIMARY)
+# ============================================================
 
 NSE_BASE = "https://www.nseindia.com"
 NSE_API = "https://www.nseindia.com/api/equity-stockIndices?index="
@@ -84,7 +90,6 @@ def fetch_nse_index(session, index_name):
     """Fetch all constituents + prices for an index from NSE.
     Returns: (stocks_list, advances, declines, total) or (None, 0, 0, 0)
     """
-    import urllib.parse
     encoded = urllib.parse.quote(index_name)
     url = f"{NSE_API}{encoded}"
 
@@ -161,7 +166,9 @@ def fetch_all_nse():
     return all_data if all_data else None
 
 
-# ---- YAHOO FINANCE FALLBACK ----
+# ============================================================
+# YAHOO FINANCE FALLBACK
+# ============================================================
 
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/"
 
@@ -309,7 +316,9 @@ def fetch_all_yahoo():
     return all_data if all_data else None
 
 
-# ---- CRUDE OIL + USD/INR FETCHER (for Indices tab) ----
+# ============================================================
+# CRUDE OIL + USD/INR FETCHER (for Indices tab)
+# ============================================================
 
 def fetch_crude_oil():
     """Fetch Brent Crude Oil price and % change from Yahoo Finance."""
@@ -379,6 +388,10 @@ def fetch_usdinr_change():
     return None
 
 
+# ============================================================
+# INDICES TAB UPDATER (Crude Oil + USD/INR)
+# ============================================================
+
 def update_indices_tab(spreadsheet):
     """Update Crude Oil and USD/INR in the Indices tab.
     CRITICAL: Uses cell-level updates to preserve GOOGLEFINANCE formulas.
@@ -403,6 +416,7 @@ def update_indices_tab(spreadsheet):
             if row[0].strip().upper() in ("USDINR", "CURRENCY:USDINR", "USD/INR") or row[1].strip().upper() == "USD/INR":
                 usdinr_row = i + 1
 
+    # Fetch and update Crude Oil
     crude_price, crude_change = fetch_crude_oil()
     if crude_row and crude_price is not None:
         ws.update_acell(f"C{crude_row}", crude_price)
@@ -413,6 +427,7 @@ def update_indices_tab(spreadsheet):
     else:
         print("  ⚠️ Crude Oil row not found in Indices tab")
 
+    # Fetch and update USD/INR
     usdinr_change = fetch_usdinr_change()
     if usdinr_row and usdinr_change is not None:
         ws.update_acell(f"D{usdinr_row}", usdinr_change)
@@ -423,12 +438,12 @@ def update_indices_tab(spreadsheet):
         print("  ⚠️ USD/INR row not found in Indices tab")
 
 
-# ---- GOOGLE SHEETS WRITER ----
+# ============================================================
+# GOOGLE SHEETS WRITER
+# ============================================================
 
-def write_to_sheet(all_data):
-    """Write all top movers data to Google Sheets.
-    Returns the spreadsheet object for reuse by update_indices_tab.
-    """
+def get_spreadsheet():
+    """Authenticate and return the Google Sheets spreadsheet object."""
     creds_json = os.environ.get("GOOGLE_SHEETS_CREDS")
     if not creds_json:
         print("ERROR: GOOGLE_SHEETS_CREDS not found")
@@ -449,8 +464,11 @@ def write_to_sheet(all_data):
         print("ERROR: GOOGLE_SHEET_URL not found")
         return None
 
-    spreadsheet = client.open_by_url(sheet_url)
+    return client.open_by_url(sheet_url)
 
+
+def write_to_sheet(spreadsheet, all_data):
+    """Write all top movers data to Google Sheets."""
     try:
         worksheet = spreadsheet.worksheet("topmovers")
     except gspread.exceptions.WorksheetNotFound:
@@ -465,8 +483,6 @@ def write_to_sheet(all_data):
         for l in losers:
             rows.append([index_name, l["symbol"], l["price"], l["changepct"], "loser", advances, declines, total])
 
-    # BUG FIX: Original had wrong indentation on this if block
-    # (was indented inside the for loop, should be at function level)
     if len(rows) > 1:
         worksheet.clear()
         # Row 1: today's date for the website to read
@@ -478,16 +494,22 @@ def write_to_sheet(all_data):
     else:
         print("ERROR: No rows to write, keeping existing data")
 
-    return spreadsheet
 
-
-# ---- MAIN ----
+# ============================================================
+# MAIN
+# ============================================================
 
 def main():
     print("=" * 50)
-    print("GANDHIS.CO — Top Movers Fetcher v5")
+    print("GANDHIS.CO — Top Movers Fetcher v6")
     print("Now with auto Crude Oil + USD/INR updates!")
     print("=" * 50)
+
+    # Connect to Google Sheets once (reused for all writes)
+    spreadsheet = get_spreadsheet()
+    if not spreadsheet:
+        print("\n❌ Could not connect to Google Sheets — aborting")
+        return
 
     # LAYER 1: Try NSE India API
     all_data = fetch_all_nse()
@@ -498,37 +520,16 @@ def main():
         all_data = fetch_all_yahoo()
 
     # LAYER 3: Write top movers to Google Sheets
-    spreadsheet = None
     if all_data:
         print("\n" + "-" * 50)
         print(f"Writing {len(all_data)} indices to Google Sheets...")
-        spreadsheet = write_to_sheet(all_data)
+        write_to_sheet(spreadsheet, all_data)
     else:
         print("\n❌ BOTH SOURCES FAILED — keeping existing sheet data untouched")
 
     # LAYER 4: Update Crude Oil + USD/INR in Indices tab
     # Runs even if top movers failed — these are independent
-    if spreadsheet:
-        update_indices_tab(spreadsheet)
-    else:
-        print("\nConnecting to Google Sheets for Indices tab update...")
-        try:
-            creds_json = os.environ.get("GOOGLE_SHEETS_CREDS")
-            sheet_url = os.environ.get("GOOGLE_SHEET_URL")
-            if creds_json and sheet_url:
-                creds_dict = json.loads(creds_json)
-                creds = Credentials.from_service_account_info(
-                    creds_dict,
-                    scopes=[
-                        "https://www.googleapis.com/auth/spreadsheets",
-                        "https://www.googleapis.com/auth/drive",
-                    ],
-                )
-                client = gspread.authorize(creds)
-                spreadsheet = client.open_by_url(sheet_url)
-                update_indices_tab(spreadsheet)
-        except Exception as e:
-            print(f"  ❌ Could not connect for Indices update: {e}")
+    update_indices_tab(spreadsheet)
 
     print("\n" + "=" * 50)
     print("Done!")
