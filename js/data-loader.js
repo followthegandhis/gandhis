@@ -3,13 +3,17 @@
 // GANDHIS.CO — Live Market Data Loader (v8)
 // Google Sheets → Ticker + Sector Map + Headline + Top Movers
 // + Auto: Date Bar, Pulse Board, Sector Strip, Macro Strip
-// BUG FIX: moversLines parsing corrected (v7 → v8)
 // ============================================================
+//
+//  YOU NEVER EDIT THIS FILE for daily updates.
+//  It reads from Google Sheets and GANDHIS_CONFIG automatically.
+//
 
 // ---- SHEET URLs ----
 var TICKER_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTeZE0QV0xuL3xQX0CCRIWidsmuBIMwSnK-elCCJd9TOVrZ4hb_AsNPXcMGvP9VviNLMMtCZQsa6ZPU/pub?output=csv";
 
 var TOPMOVERS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTeZE0QV0xuL3xQX0CCRIWidsmuBIMwSnK-elCCJd9TOVrZ4hb_AsNPXcMGvP9VviNLMMtCZQsa6ZPU/pub?gid=1402174046&single=true&output=csv";
+
 
 // ---- PARSE CSV ----
 function parseCSV(text) {
@@ -26,6 +30,7 @@ function parseCSV(text) {
   }
   return rows;
 }
+
 
 // ============================================================
 // DATE BAR + EDITION (from GANDHIS_CONFIG in translations.js)
@@ -49,18 +54,21 @@ function updateDateBar() {
   var monthUpper = monthsUpper[d.getMonth()];
   var year = d.getFullYear();
 
-  // Update date bar: "Friday, 23 October 2026"
+  // Update date bar: "Thursday, 22 October 2026"
   var dateEl = document.querySelector('[data-k="date"]');
   if (dateEl) dateEl.innerHTML = dayName + ", " + dayNum + " " + monthName + " " + year;
 
-  // Update edition: "EDITION #4 · 8:00 PM IST"
+  // Update edition: "EDITION #7 · 8:00 PM IST"
   var edEl = document.querySelector('[data-k="edition"]');
   if (edEl) edEl.innerHTML = "EDITION #" + GANDHIS_CONFIG.edition + " &middot; 8:00 PM IST";
 
-  // Update Top Movers date: "23 OCTOBER 2026 · FRIDAY"
+  // Update Top Movers date header: "30 DECEMBER 2026 · WEDNESDAY"
   var tmDateEl = document.querySelector(".tm-date");
-  if (tmDateEl) tmDateEl.textContent = dayNum + " " + monthUpper + " " + year + " \u00b7 " + dayName.toUpperCase();
+  if (tmDateEl) {
+    tmDateEl.textContent = dayNum + " " + monthUpper + " " + year + " \u00b7 " + dayName.toUpperCase();
+  }
 }
+
 
 // ============================================================
 // TICKER RIBBON
@@ -131,6 +139,7 @@ function buildTicker(rows) {
   console.log("Gandhis: Ticker ribbon updated — " + rows.length + " items, duration: " + duration.toFixed(1) + "s");
 }
 
+
 // ============================================================
 // HEADLINE — NIFTY 50
 // ============================================================
@@ -164,8 +173,9 @@ function updateHeadline(rows) {
   console.log("Gandhis: Headline updated — NIFTY 50: " + val);
 }
 
+
 // ============================================================
-// SECTOR MAP (8 sectors grid)
+// SECTOR MAP (8-sector grid)
 // ============================================================
 
 function updateSectorMap(rows) {
@@ -204,7 +214,7 @@ function updateSectorMap(rows) {
 
     html +=
       '<div style="background:' + bg +
-      ";border-radius:10px;padding:12px 14px;text-align:center;\">" +
+      ';border-radius:10px;padding:12px 14px;text-align:center;">' +
       '<div style="font-weight:700;font-size:13px;color:#1a1a1a;">' +
       sec.name + "</div>" +
       '<div style="font-size:18px;font-weight:800;color:' + color +
@@ -219,6 +229,7 @@ function updateSectorMap(rows) {
   container.innerHTML = html;
   console.log("Gandhis: Sector map updated — " + sectors.length + " sectors");
 }
+
 
 // ============================================================
 // PULSE BOARD: NIFTY 50 VALUE (auto from sheet)
@@ -251,7 +262,20 @@ function updatePulseNifty(rows) {
     nc.className = "p-nc " + cls;
     nc.innerHTML = arrow + " " + Math.abs(change).toFixed(2) + "% &middot; " + ptsStr + " pts";
   }
+
+  // Also update the dot color (green/red day)
+  var dot = document.querySelector(".p-dot");
+  if (dot) {
+    if (change >= 0) {
+      dot.style.background = "#007A3F";
+      dot.style.boxShadow = "0 0 8px rgba(0,122,63,.3)";
+    } else {
+      dot.style.background = "#D32F2F";
+      dot.style.boxShadow = "0 0 8px rgba(211,47,47,.3)";
+    }
+  }
 }
+
 
 // ============================================================
 // PULSE BOARD: SECTOR STRIP (8 chips sorted by performance)
@@ -310,6 +334,7 @@ function updateSectorStrip(rows) {
   container.innerHTML = html;
 }
 
+
 // ============================================================
 // PULSE BOARD: MACRO STRIP (Brent, USD/INR, US 10Y, Gold, DXY)
 // ============================================================
@@ -362,6 +387,7 @@ function updateMacroStrip(rows) {
 
   if (html) container.innerHTML = html;
 }
+
 
 // ============================================================
 // TOP MOVERS — Card format with advances/declines
@@ -502,6 +528,7 @@ function buildTopMovers(rows) {
   console.log("Gandhis: Top Movers updated — " + indexOrder.length + " indices, " + rows.length + " stocks");
 }
 
+
 // ============================================================
 // TIMESTAMP
 // ============================================================
@@ -524,8 +551,9 @@ function updateTimestamp() {
   el.textContent = "Data as of " + h + ":" + mm + " " + ampm + " IST · " + day + " " + mon + " " + year + " · " + status;
 }
 
+
 // ============================================================
-// MAIN LOADER (v8 — BUG FIXED: moversLines parsing)
+// MAIN LOADER
 // ============================================================
 
 async function loadMarketData() {
@@ -549,39 +577,36 @@ async function loadMarketData() {
       }
     }
 
-    // Update original components
+    // Update all components from ticker data
     buildTicker(tickerRows);
     updateSectorMap(tickerRows);
     updateHeadline(tickerRows);
-    updateTimestamp();
-
-    // Update NEW pulse board components from same ticker data
     updatePulseNifty(tickerRows);
     updateSectorStrip(tickerRows);
     updateMacroStrip(tickerRows);
+    updateTimestamp();
 
     // ---- FETCH TOP MOVERS DATA ----
     var moversRes = await fetch(TOPMOVERS_CSV);
     if (!moversRes.ok) throw new Error("Top Movers sheet fetch failed: " + moversRes.status);
     var moversText = await moversRes.text();
 
-    // ============================================================
-    // BUG FIX (v7 → v8):
-    // v7 had: var firstLine = moversLines.split(",").trim()
-    // moversLines is an ARRAY (from .split("\n")), not a string.
-    // Calling .split(",") on an array returns garbage and crashes.
-    // FIXED: use moversLines[0] to get the first line as a string.
-    // ============================================================
+    // [BUG FIX v8] Extract date from first line if present
+    // v7 had: moversLines.split(",") — calling .split on an array (crash)
+    // Fixed: use moversLines[0] to get the first line string
     var moversLines = moversText.trim().split("\n");
-
-    // Check if row 0 is a date header (contains year + middot)
-    var firstLine = moversLines[0].split(",")[0].trim().replace(/"/g, "");
-    var tmDateEl = document.querySelector(".tm-date");
-    if (tmDateEl && firstLine.indexOf("20") > -1 && firstLine.indexOf("\u00b7") > -1) {
-      tmDateEl.textContent = firstLine;
-      console.log("Gandhis: Top Movers date set to: " + firstLine);
-      // Remove the date header row before parsing as CSV
-      moversText = moversLines.slice(1).join("\n");
+    if (moversLines.length > 0) {
+      var firstLine = moversLines[0].split(",")[0].trim().replace(/"/g, "");
+      // Check if first line is a date header (contains year + middot)
+      if (firstLine.indexOf("20") > -1 && firstLine.indexOf("\u00b7") > -1) {
+        var tmDateEl = document.querySelector(".tm-date");
+        if (tmDateEl) {
+          tmDateEl.textContent = firstLine;
+          console.log("Gandhis: Top Movers date set to: " + firstLine);
+        }
+        // Remove the date header line before parsing CSV
+        moversText = moversLines.slice(1).join("\n");
+      }
     }
 
     var moversRows = parseCSV(moversText);
@@ -595,6 +620,7 @@ async function loadMarketData() {
     console.warn("Gandhis: Data fetch failed, using static fallback.", e.message);
   }
 }
+
 
 // ---- INIT ----
 document.addEventListener("DOMContentLoaded", function () {
