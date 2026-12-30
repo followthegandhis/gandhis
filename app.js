@@ -1,5 +1,10 @@
 
-/* ===== GANDHIS.CO — App Engine v3 ===== */
+/* ===== GANDHIS.CO — App Engine v4 ===== */
+/*
+ *  Core UI: tab switching, language toggle, fallback ticker.
+ *  YOU NEVER EDIT THIS FILE for daily updates.
+ */
+
 
 /* ----- TAB SWITCHING ----- */
 function go(t) {
@@ -22,6 +27,7 @@ function go(t) {
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 
 /* ----- LANGUAGE TOGGLE ----- */
 function setLang(lang) {
@@ -50,42 +56,47 @@ function setLang(lang) {
   }
 }
 
-/* ----- TICKER BUILDER (fallback only — data-loader.js overrides this) ----- */
-function buildTicker() {
+
+/* ----- TICKER BUILDER (fallback only — data-loader.js overrides) ----- */
+/*
+ *  This only fires if Google Sheets fetch fails.
+ *  Uses the SAME CSS classes as data-loader.js so styling is consistent.
+ *  Data here is generic/placeholder — not tied to any specific date.
+ */
+function buildTickerFallback() {
   var el = document.getElementById('tkT');
   if (!el) return;
 
+  // If data-loader.js already populated the ticker, don't overwrite
+  if (el.children.length > 0) return;
+
   var data = [
-    { n: 'SENSEX',     v: '73,710',     c: '▼ 0.19%',  d: 0 },
-    { n: 'NIFTY 50',   v: '22,811',     c: '▼ 0.34%',  d: 0 },
-    { n: 'BANK NIFTY', v: '54,977',     c: '▼ 0.92%',  d: 0 },
-    { n: 'NIFTY IT',   v: '32,423',     c: '▲ 2.88%',  d: 1 },
-    { n: 'PSU BANK',   v: '6,672',      c: '▼ 0.45%',  d: 0 },
-    { n: 'MIDCAP',     v: '51,284',     c: '▼ 1.58%',  d: 0 },
-    { n: 'VIX',        v: '15.70',      c: '▲ 6.29%',  d: 1 },
-    { n: 'FII',        v: '-₹413Cr',    c: 'SOLD',      d: 0 },
-    { n: 'DII',        v: '+₹3,201Cr',  c: 'BOUGHT',    d: 1 },
-    { n: 'ADV:DEC',    v: '962:3476',   c: 'WEAK',      d: 0 },
-    { n: 'USD/INR',    v: '₹95.02',     c: '▲ 0.12%',  d: 0 },
-    { n: 'DXY',        v: '103.46',     c: '▲ 0.21%',  d: 1 },
-    { n: 'US 10Y',     v: '5.10%',      c: '▲ 0.18%',  d: 0 },
-    { n: 'BRENT',      v: '$110.80',    c: '▲ 1.85%',  d: 0 },
-    { n: 'GOLD',       v: '₹75,120',    c: '▼ 0.10%',  d: 0 },
-    { n: 'DJIA',       v: '52,180',     c: '▲ 0.34%',  d: 1 },
-    { n: 'NASDAQ',     v: '26,580',     c: '▲ 1.68%',  d: 1 },
-    { n: 'S&P 500',    v: '7,742',      c: '▲ 1.08%',  d: 1 },
-    { n: 'DAX',        v: '23,730',     c: '▲ 0.57%',  d: 1 },
-    { n: 'STOXX 50',   v: '4,928',      c: '▲ 0.67%',  d: 1 }
+    { n: 'SENSEX',     v: '—',     c: '—',  d: 0 },
+    { n: 'NIFTY 50',   v: '—',     c: '—',  d: 0 },
+    { n: 'BANK NIFTY', v: '—',     c: '—',  d: 0 },
+    { n: 'NIFTY IT',   v: '—',     c: '—',  d: 0 },
+    { n: 'PSU BANK',   v: '—',     c: '—',  d: 0 },
+    { n: 'MIDCAP',     v: '—',     c: '—',  d: 0 },
+    { n: 'VIX',        v: '—',     c: '—',  d: 0 },
+    { n: 'USD/INR',    v: '—',     c: '—',  d: 0 },
+    { n: 'BRENT',      v: '—',     c: '—',  d: 0 },
+    { n: 'GOLD',       v: '—',     c: '—',  d: 0 },
+    { n: 'DJIA',       v: '—',     c: '—',  d: 0 },
+    { n: 'NASDAQ',     v: '—',     c: '—',  d: 0 },
+    { n: 'S&P 500',    v: '—',     c: '—',  d: 0 },
+    { n: 'DAX',        v: '—',     c: '—',  d: 0 },
+    { n: 'STOXX 50',   v: '—',     c: '—',  d: 0 }
   ];
 
   var html = '';
   for (var r = 0; r < 3; r++) {
     for (var i = 0; i < data.length; i++) {
       var x = data[i];
-      html += '<span class="ti">';
-      html += '<span class="tn">' + x.n + '</span> ';
-      html += '<span class="tv">' + x.v + '</span> ';
-      html += '<span class="tc ' + (x.d ? 'u' : 'd') + '">' + x.c + '</span>';
+      // Use same classes as data-loader.js: tk-item, tk-name, tk-val, tk-up/tk-dn
+      html += '<span class="tk-item">';
+      html += '<span class="tk-name">' + x.n + '</span> ';
+      html += '<span class="tk-val">' + x.v + '</span> ';
+      html += '<span class="' + (x.d ? 'tk-up' : 'tk-dn') + '">' + x.c + '</span>';
       html += '</span>';
     }
   }
