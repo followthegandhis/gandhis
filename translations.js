@@ -5,7 +5,7 @@
 //  Updated: 30-Dec-2026 8:00 PM IST
 // ============================================================
 
-var GANDHIS_CONFIG = { edition: 8 };
+var GANDHIS_CONFIG = { edition: 8, date: "2026-12-30" };
 
 var T = {
 
