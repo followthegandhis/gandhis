@@ -28,11 +28,23 @@
 <meta name="twitter:image" content="https://gandhis.co/og-image.png">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23007A3F'/><text x='50' y='70' text-anchor='middle' font-size='62' font-weight='700' font-family='DM Sans,Arial,sans-serif' fill='white'>G</text></svg>">
-<link rel="apple-touch-icon" href="../logo-small.png">
+<link rel="apple-touch-icon" href="https://gandhis.co/logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600;700;800&family=Burgues+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style1.css">
-<link rel="stylesheet" href="../style2.css">
+<link rel="stylesheet" href="https://gandhis.co/style1.css">
+<link rel="stylesheet" href="https://gandhis.co/style2.css">
+
+<!-- Archive page container styling -->
+<style>
+  .arch-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  @media (max-width: 640px) {
+    .arch-wrap { padding: 0 10px; }
+  }
+</style>
 
 <script type="application/ld+json">
 {
@@ -59,7 +71,7 @@
 <!-- ===== HEADER ===== -->
 <header class="hdr">
   <a href="https://gandhis.co" style="text-decoration:none">
-    <div class="lw" style="border:none;padding:0;width:auto;height:auto"><img src="../logo.gif" alt="Gandhis" style="height:52px;border-radius:50%"></div>
+    <div class="lw" style="border:none;padding:0;width:auto;height:auto"><img src="https://gandhis.co/logo.gif" alt="Gandhis" style="height:52px;border-radius:50%"></div>
   </a>
   <div class="tgl2">Your 8 PM Post-Market Guide · 90 Seconds · 5 Things</div>
 </header>
@@ -67,211 +79,219 @@
 <!-- ===== DISCLAIMER BAR ===== -->
 <div class="dc"><span>For educational purposes only · Not SEBI registered · Not investment advice · </span><a href="https://gandhis.co">← Back to Today's Brief</a></div>
 
-<!-- ===== DATE BAR ===== -->
-<div class="db"><strong>Tuesday, 29 December 2026</strong> <span class="ed">EDITION #7 · 8:00 PM IST</span></div>
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT — wrapped in .arch-wrap for white space
+     ═══════════════════════════════════════════════════════ -->
+<div class="arch-wrap">
 
-<!-- ===== ARCHIVE BANNER ===== -->
-<div style="text-align:center;padding:12px 16px;background:#FFF9E6;border:1px solid #F0E0A0;border-radius:10px;margin:12px 16px;font-family:'DM Sans',sans-serif;font-size:13px;color:#8B7000">
-  📁 You're reading an archived edition. <a href="https://gandhis.co" style="color:#007A3F;font-weight:700">See today's brief →</a>
+  <!-- ===== ARCHIVE BANNER ===== -->
+  <div style="text-align:center;padding:12px 16px;background:#FFF9E6;border:1px solid #F0E0A0;border-radius:10px;margin:12px 0;font-family:'DM Sans',sans-serif;font-size:13px;color:#8B7000">
+    📁 You're reading an archived edition. <a href="https://gandhis.co" style="color:#007A3F;font-weight:700">See today's brief →</a>
+  </div>
+
+  <!-- ===== DATE BAR ===== -->
+  <div class="db"><strong>Tuesday, 29 December 2026</strong> <span class="ed">EDITION #7 · 8:00 PM IST</span></div>
+
+
+  <!-- ═════════════════════════════════════════════════════
+       MARKET PULSE BOARD
+       ═════════════════════════════════════════════════════ -->
+  <div class="pulse">
+    <div class="p-head">
+      <div class="p-verd">
+        <div class="p-dot" style="background:#D32F2F;box-shadow:0 0 8px rgba(211,47,47,.3)"></div>
+        <div class="p-title">Monthly expiry bloodbath — Sensex crashed 700 pts intraday before a late recovery. PSU Banks led the carnage (-1.5%), only Pharma survived. FIIs bought but DIIs sold — a rare role reversal.</div>
+      </div>
+      <div class="p-nifty">
+        <div class="p-nl">NIFTY 50</div>
+        <div class="p-nv dn">25,274</div>
+        <div class="p-nc dn">▼ 0.46% · -115.80 pts</div>
+      </div>
+    </div>
+
+    <!-- SECTOR STRIP -->
+    <div class="s-strip">
+      <div class="s-label">Where the Money Went →</div>
+      <div class="s-row">
+        <div class="s-chip sg"><div class="s-cn">Pharma</div><div class="s-cv">+0.54%</div></div>
+        <div class="s-chip sr1"><div class="s-cn">Bank Nifty</div><div class="s-cv">-0.86%</div></div>
+        <div class="s-chip sr1"><div class="s-cn">Metal</div><div class="s-cv">-0.90%</div></div>
+        <div class="s-chip sr2"><div class="s-cn">IT</div><div class="s-cv">-1.19%</div></div>
+        <div class="s-chip sr3"><div class="s-cn">PSU Bank</div><div class="s-cv">-1.50%</div></div>
+      </div>
+    </div>
+
+    <!-- GAUGES -->
+    <div class="gauges">
+      <div class="gauge">
+        <div class="g-l">FII</div>
+        <div class="g-v up">+₹4,731Cr</div>
+        <div class="g-s">Dec: net buyer today</div>
+        <div class="g-t buy">BOUGHT ₹4,731 CR</div>
+      </div>
+      <div class="gauge">
+        <div class="g-l">DII</div>
+        <div class="g-v dn">-₹2,094Cr</div>
+        <div class="g-s">Dec: net seller today</div>
+        <div class="g-t sell">SOLD ₹2,094 CR</div>
+      </div>
+      <div class="gauge">
+        <div class="g-l">Breadth</div>
+        <div class="g-v dn">42% ▲</div>
+        <div class="g-s">1,527 adv · 2,127 dec</div>
+        <div class="g-t sell">56% STOCKS FELL</div>
+      </div>
+      <div class="gauge">
+        <div class="g-l">India VIX</div>
+        <div class="g-v dn">13.06</div>
+        <div class="g-s">▲ 0.89% today</div>
+        <div class="g-t warn">VIX 13.06</div>
+      </div>
+    </div>
+
+    <!-- MACRO STRIP -->
+    <div class="m-strip">
+      <div class="m-item"><span class="m-icon">🛢</span><span class="m-name">BRENT</span><span class="m-val">$90.55</span><span class="m-chg dn">▲0.40%</span></div>
+      <div class="m-item"><span class="m-icon">💵</span><span class="m-name">USD/INR</span><span class="m-val">₹93.77</span><span class="m-chg dn">▲0.30%</span></div>
+      <div class="m-item"><span class="m-icon">🏦</span><span class="m-name">US 10Y</span><span class="m-val">5.07%</span><span class="m-chg dn">▲6bps</span></div>
+      <div class="m-item"><span class="m-icon">🥇</span><span class="m-name">GOLD</span><span class="m-val">$3,587</span><span class="m-chg dn">▼1.20%</span></div>
+      <div class="m-item"><span class="m-icon">📊</span><span class="m-name">DXY</span><span class="m-val">108.50</span><span class="m-chg dn">▲0.15%</span></div>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════
+       CARD 1: WHERE THE MONEY MOVED
+       ═════════════════════════════════════════════════════ -->
+  <div class="cd">
+    <div class="ca" style="background:#D32F2F"></div>
+    <div class="ct">
+      <div class="cb" style="background:#FFF5F5;color:#D32F2F">1</div>
+      <div class="cl" style="color:#D32F2F">Where the Money Moved</div>
+    </div>
+    <div class="ch">Pharma Stood Alone — Everything Else Bled on Expiry Day</div>
+    <div class="cy">
+      <span>Monthly F&O expiry turned into a bloodbath. PSU Bank (-1.50%) was the worst sector. Pharma (+0.54%) was the sole gainer.</span>
+      <div class="pl">
+        <div class="pi"><span class="pn">Pharma</span><span class="pv up">▲ 0.54%</span></div>
+        <div class="pi"><span class="pn">PSU Bank</span><span class="pv dn">▼ 1.50%</span></div>
+        <div class="pi"><span class="pn">IT</span><span class="pv dn">▼ 1.19%</span></div>
+        <div class="pi"><span class="pn">Metal</span><span class="pv dn">▼ 0.90%</span></div>
+      </div>
+      <div class="ins ig">
+        <div class="it">Educational Context</div>
+        <p>Sector rotation is the market's way of repricing risk. Today, Pharma was the shelter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════
+       CARD 2: THE SIGNAL
+       ═════════════════════════════════════════════════════ -->
+  <div class="cd">
+    <div class="ca" style="background:#1565C0"></div>
+    <div class="ct">
+      <div class="cb" style="background:#F3F7FE;color:#1565C0">2</div>
+      <div class="cl" style="color:#1565C0">The Signal</div>
+    </div>
+    <div class="ch">BEL Crashed 3.3% — Defence Darling Meets Profit Booking</div>
+    <div class="cy">
+      <span>BEL was the worst Nifty stock, falling 3.30%. Trent (+1.33%) was the only meaningful gainer.</span>
+      <table class="dt">
+        <tr><td class="dl">Trent</td><td class="dv up">+1.33%</td></tr>
+        <tr><td class="dl">Bajaj Auto</td><td class="dv up">+0.51%</td></tr>
+        <tr><td class="dl">BEL</td><td class="dv dn">-3.30%</td></tr>
+        <tr><td class="dl">Tata Consumer</td><td class="dv dn">-2.50%</td></tr>
+      </table>
+      <div class="ins ib">
+        <div class="it">What the Data Shows</div>
+        <p>36 of 50 Nifty stocks closed red. Momentum names falling signals institutional de-risking.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════
+       CARD 3: THE DATA POINT
+       ═════════════════════════════════════════════════════ -->
+  <div class="cd">
+    <div class="ca" style="background:#D4740B"></div>
+    <div class="ct">
+      <div class="cb" style="background:#FFF9F2;color:#D4740B">3</div>
+      <div class="cl" style="color:#D4740B">The Data Point</div>
+    </div>
+    <div class="ch">56% Stocks Fell, But the Index Only Dropped 0.46% — The Gap Is the Story</div>
+    <div class="cy">
+      <span>2,127 stocks declined vs 1,527 advances. India VIX rose 0.89% to 13.06. Sensex hit a 1-month low.</span>
+      <table class="dt">
+        <tr><td class="dl">Advances</td><td class="dv">1,527</td></tr>
+        <tr><td class="dl">Declines</td><td class="dv">2,127</td></tr>
+        <tr><td class="dl">Unchanged</td><td class="dv">89</td></tr>
+        <tr><td class="dl">52-Week Highs</td><td class="dv">18</td></tr>
+        <tr><td class="dl">52-Week Lows</td><td class="dv">94</td></tr>
+        <tr><td class="dl">India VIX</td><td class="dv dn">13.06 (▲ 0.89%)</td></tr>
+      </table>
+      <div class="ins io">
+        <div class="it">Why Breadth Matters</div>
+        <p>When 56% of stocks fall but the index recovers on heavyweights, the headline masks the damage.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════
+       CARD 4: THE FLOW
+       ═════════════════════════════════════════════════════ -->
+  <div class="cd">
+    <div class="ca" style="background:#6A1B9A"></div>
+    <div class="ct">
+      <div class="cb" style="background:#F9F2FB;color:#6A1B9A">4</div>
+      <div class="cl" style="color:#6A1B9A">The Flow</div>
+    </div>
+    <div class="ch">FIIs Bought ₹4,731 Cr, DIIs Sold ₹2,094 Cr — The Roles Reversed</div>
+    <div class="cy">
+      <span>FIIs were net buyers of ₹4,731 Cr. DIIs flipped to net sellers at ₹2,094 Cr. F&O expiry distorted flows.</span>
+      <table class="dt">
+        <tr><td class="dl">FII Cash (29 Dec)</td><td class="dv up">+₹4,731 Cr</td></tr>
+        <tr><td class="dl">DII Cash (29 Dec)</td><td class="dv dn">-₹2,094 Cr</td></tr>
+        <tr><td class="dl">FII Dec Total</td><td class="dv dn">-₹16,834 Cr</td></tr>
+        <tr><td class="dl">DII Dec Total</td><td class="dv up">+₹20,692 Cr</td></tr>
+        <tr><td class="dl">FII Futures</td><td class="dv dn">Net short</td></tr>
+      </table>
+      <div class="ins ip">
+        <div class="it">The Pattern</div>
+        <p>Don't read too much into one day of FII buying on expiry day. The real test is the new January series.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════
+       CARD 5: THE CONTEXT
+       ═════════════════════════════════════════════════════ -->
+  <div class="cd">
+    <div class="ca" style="background:#007A3F"></div>
+    <div class="ct">
+      <div class="cb" style="background:#E8F5EE;color:#007A3F">5</div>
+      <div class="cl" style="color:#007A3F">The Context</div>
+    </div>
+    <div class="ch">Hormuz, Havana, and 5% Yields — The Triple Threat Squeezing India</div>
+    <div class="cy">
+      <span>Hormuz attacks pushed Brent to ~$90-91. US strikes on Cuba added geopolitical risk. US 10Y at 5.07%.</span>
+      <table class="dt">
+        <tr><td class="dl">Brent Crude</td><td class="dv dn">$90.55 (▲0.40%)</td></tr>
+        <tr><td class="dl">USD/INR</td><td class="dv dn">₹93.77 (▲0.30%)</td></tr>
+        <tr><td class="dl">India VIX</td><td class="dv dn">13.06 (▲0.89%)</td></tr>
+        <tr><td class="dl">US 10Y Yield</td><td class="dv dn">5.07% (▲6bps)</td></tr>
+        <tr><td class="dl">Gold</td><td class="dv dn">$3,587 (▼1.20%)</td></tr>
+        <tr><td class="dl">DXY</td><td class="dv dn">108.50 (▲0.15%)</td></tr>
+      </table>
+      <div class="ins ig">
+        <div class="it">Why These Numbers Matter</div>
+        <p>India is caught in a macro vice. Crude above $90 threatens the current account deficit.</p>
+      </div>
+    </div>
+  </div>
+
 </div>
-
-
-<!-- ═════════════════════════════════════════════════════
-     MARKET PULSE BOARD
-     ═════════════════════════════════════════════════════ -->
-<div class="pulse">
-  <div class="p-head">
-    <div class="p-verd">
-      <div class="p-dot" style="background:#D32F2F;box-shadow:0 0 8px rgba(211,47,47,.3)"></div>
-      <div class="p-title">Monthly expiry bloodbath — Sensex crashed 700 pts intraday before a late recovery. PSU Banks led the carnage (-1.5%), only Pharma survived. FIIs bought but DIIs sold — a rare role reversal.</div>
-    </div>
-    <div class="p-nifty">
-      <div class="p-nl">NIFTY 50</div>
-      <div class="p-nv dn">25,274</div>
-      <div class="p-nc dn">▼ 0.46% · -115.80 pts</div>
-    </div>
-  </div>
-
-  <!-- SECTOR STRIP -->
-  <div class="s-strip">
-    <div class="s-label">Where the Money Went →</div>
-    <div class="s-row">
-      <div class="s-chip sg"><div class="s-cn">Pharma</div><div class="s-cv">+0.54%</div></div>
-      <div class="s-chip sr1"><div class="s-cn">Bank Nifty</div><div class="s-cv">-0.86%</div></div>
-      <div class="s-chip sr2"><div class="s-cn">Metal</div><div class="s-cv">-0.90%</div></div>
-      <div class="s-chip sr2"><div class="s-cn">IT</div><div class="s-cv">-1.19%</div></div>
-      <div class="s-chip sr3"><div class="s-cn">PSU Bank</div><div class="s-cv">-1.50%</div></div>
-    </div>
-  </div>
-
-  <!-- GAUGES -->
-  <div class="gauges">
-    <div class="gauge">
-      <div class="g-l">FII</div>
-      <div class="g-v up">+₹4,731Cr</div>
-      <div class="g-s">Dec: net buyer today</div>
-      <div class="g-t buy">BOUGHT ₹4,731 CR</div>
-    </div>
-    <div class="gauge">
-      <div class="g-l">DII</div>
-      <div class="g-v dn">-₹2,094Cr</div>
-      <div class="g-s">Dec: net seller today</div>
-      <div class="g-t sell">SOLD ₹2,094 CR</div>
-    </div>
-    <div class="gauge">
-      <div class="g-l">Breadth</div>
-      <div class="g-v dn">42% ▲</div>
-      <div class="g-s">1,527 adv · 2,127 dec</div>
-      <div class="g-t sell">56% STOCKS FELL</div>
-    </div>
-    <div class="gauge">
-      <div class="g-l">India VIX</div>
-      <div class="g-v dn">13.06</div>
-      <div class="g-s">▲ 0.89% today</div>
-      <div class="g-t warn">VIX 13.06</div>
-    </div>
-  </div>
-
-  <!-- MACRO STRIP -->
-  <div class="m-strip">
-    <div class="m-item"><span class="m-icon">🛢</span><span class="m-name">BRENT</span><span class="m-val">$90.55</span><span class="m-chg dn">▲0.40%</span></div>
-    <div class="m-item"><span class="m-icon">💵</span><span class="m-name">USD/INR</span><span class="m-val">₹93.77</span><span class="m-chg dn">▲0.30%</span></div>
-    <div class="m-item"><span class="m-icon">🏦</span><span class="m-name">US 10Y</span><span class="m-val">5.07%</span><span class="m-chg dn">▲6bps</span></div>
-    <div class="m-item"><span class="m-icon">🥇</span><span class="m-name">GOLD</span><span class="m-val">$3,587</span><span class="m-chg dn">▼1.20%</span></div>
-    <div class="m-item"><span class="m-icon">📊</span><span class="m-name">DXY</span><span class="m-val">108.50</span><span class="m-chg dn">▲0.15%</span></div>
-  </div>
-</div>
-
-
-<!-- ═════════════════════════════════════════════════════
-     CARD 1: WHERE THE MONEY MOVED
-     ═════════════════════════════════════════════════════ -->
-<div class="cd">
-  <div class="ca" style="background:#D32F2F"></div>
-  <div class="ct">
-    <div class="cb" style="background:#FFF5F5;color:#D32F2F">1</div>
-    <div class="cl" style="color:#D32F2F">Where the Money Moved</div>
-  </div>
-  <div class="ch">Pharma Stood Alone — Everything Else Bled on Expiry Day</div>
-  <div class="cy">
-    <span>Monthly F&O expiry turned into a bloodbath. PSU Bank (-1.50%) was the worst sector. Pharma (+0.54%) was the sole gainer.</span>
-    <div class="pl">
-      <div class="pi"><span class="pn">Pharma</span><span class="pv up">▲ 0.54%</span></div>
-      <div class="pi"><span class="pn">PSU Bank</span><span class="pv dn">▼ 1.50%</span></div>
-      <div class="pi"><span class="pn">IT</span><span class="pv dn">▼ 1.19%</span></div>
-      <div class="pi"><span class="pn">Metal</span><span class="pv dn">▼ 0.90%</span></div>
-    </div>
-    <div class="ins ig">
-      <div class="it">Educational Context</div>
-      <p>Sector rotation is the market's way of repricing risk. Today, Pharma was the shelter.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═════════════════════════════════════════════════════
-     CARD 2: THE SIGNAL
-     ═════════════════════════════════════════════════════ -->
-<div class="cd">
-  <div class="ca" style="background:#1565C0"></div>
-  <div class="ct">
-    <div class="cb" style="background:#F3F7FE;color:#1565C0">2</div>
-    <div class="cl" style="color:#1565C0">The Signal</div>
-  </div>
-  <div class="ch">BEL Crashed 3.3% — Defence Darling Meets Profit Booking</div>
-  <div class="cy">
-    <span>BEL was the worst Nifty stock, falling 3.30%. Trent (+1.33%) was the only meaningful gainer.</span>
-    <table class="dt">
-      <tr><td class="dl">Trent</td><td class="dv up">+1.33%</td></tr>
-      <tr><td class="dl">Bajaj Auto</td><td class="dv up">+0.51%</td></tr>
-      <tr><td class="dl">BEL</td><td class="dv dn">-3.30%</td></tr>
-      <tr><td class="dl">Tata Consumer</td><td class="dv dn">-2.50%</td></tr>
-    </table>
-    <div class="ins ib">
-      <div class="it">What the Data Shows</div>
-      <p>36 of 50 Nifty stocks closed red. Momentum names falling signals institutional de-risking.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═════════════════════════════════════════════════════
-     CARD 3: THE DATA POINT
-     ═════════════════════════════════════════════════════ -->
-<div class="cd">
-  <div class="ca" style="background:#D4740B"></div>
-  <div class="ct">
-    <div class="cb" style="background:#FFF9F2;color:#D4740B">3</div>
-    <div class="cl" style="color:#D4740B">The Data Point</div>
-  </div>
-  <div class="ch">56% Stocks Fell, But the Index Only Dropped 0.46% — The Gap Is the Story</div>
-  <div class="cy">
-    <span>2,127 stocks declined vs 1,527 advances. India VIX rose 0.89% to 13.06. Sensex hit a 1-month low.</span>
-    <table class="dt">
-      <tr><td class="dl">Advances</td><td class="dv">1,527</td></tr>
-      <tr><td class="dl">Declines</td><td class="dv">2,127</td></tr>
-      <tr><td class="dl">Unchanged</td><td class="dv">89</td></tr>
-      <tr><td class="dl">52-Week Highs</td><td class="dv">18</td></tr>
-      <tr><td class="dl">52-Week Lows</td><td class="dv">94</td></tr>
-      <tr><td class="dl">India VIX</td><td class="dv dn">13.06 (▲ 0.89%)</td></tr>
-    </table>
-    <div class="ins io">
-      <div class="it">Why Breadth Matters</div>
-      <p>When 56% of stocks fall but the index recovers on heavyweights, the headline masks the damage.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═════════════════════════════════════════════════════
-     CARD 4: THE FLOW
-     ═════════════════════════════════════════════════════ -->
-<div class="cd">
-  <div class="ca" style="background:#6A1B9A"></div>
-  <div class="ct">
-    <div class="cb" style="background:#F9F2FB;color:#6A1B9A">4</div>
-    <div class="cl" style="color:#6A1B9A">The Flow</div>
-  </div>
-  <div class="ch">FIIs Bought ₹4,731 Cr, DIIs Sold ₹2,094 Cr — The Roles Reversed</div>
-  <div class="cy">
-    <span>FIIs were net buyers of ₹4,731 Cr. DIIs flipped to net sellers at ₹2,094 Cr. F&O expiry distorted flows.</span>
-    <table class="dt">
-      <tr><td class="dl">FII Cash (29 Dec)</td><td class="dv up">+₹4,731 Cr</td></tr>
-      <tr><td class="dl">DII Cash (29 Dec)</td><td class="dv dn">-₹2,094 Cr</td></tr>
-      <tr><td class="dl">FII Dec Total</td><td class="dv dn">-₹16,834 Cr</td></tr>
-      <tr><td class="dl">DII Dec Total</td><td class="dv up">+₹20,692 Cr</td></tr>
-      <tr><td class="dl">FII Futures</td><td class="dv dn">Net short</td></tr>
-    </table>
-    <div class="ins ip">
-      <div class="it">The Pattern</div>
-      <p>Don't read too much into one day of FII buying on expiry day. The real test is the new January series.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═════════════════════════════════════════════════════
-     CARD 5: THE CONTEXT
-     ═════════════════════════════════════════════════════ -->
-<div class="cd">
-  <div class="ca" style="background:#007A3F"></div>
-  <div class="ct">
-    <div class="cb" style="background:#E8F5EE;color:#007A3F">5</div>
-    <div class="cl" style="color:#007A3F">The Context</div>
-  </div>
-  <div class="ch">Hormuz, Havana, and 5% Yields — The Triple Threat Squeezing India</div>
-  <div class="cy">
-    <span>Hormuz attacks pushed Brent to ~$90-91. US strikes on Cuba added geopolitical risk. US 10Y at 5.07%.</span>
-    <table class="dt">
-      <tr><td class="dl">Brent Crude</td><td class="dv dn">$90.55 (▲0.40%)</td></tr>
-      <tr><td class="dl">USD/INR</td><td class="dv dn">₹93.77 (▲0.30%)</td></tr>
-      <tr><td class="dl">India VIX</td><td class="dv dn">13.06 (▲0.89%)</td></tr>
-      <tr><td class="dl">US 10Y Yield</td><td class="dv dn">5.07% (▲6bps)</td></tr>
-      <tr><td class="dl">Gold</td><td class="dv dn">$3,587 (▼1.20%)</td></tr>
-      <tr><td class="dl">DXY</td><td class="dv dn">108.50 (▲0.15%)</td></tr>
-    </table>
-    <div class="ins ig">
-      <div class="it">Why These Numbers Matter</div>
-      <p>India is caught in a macro vice. Crude above $90 threatens the current account deficit.</p>
-    </div>
-  </div>
-</div>
+<!-- END .arch-wrap -->
 
 
 <!-- ===== FOOTER ===== -->
