@@ -248,6 +248,7 @@ lgP2: {
 
 /* ----- FOOTER ----- */
 ftFollow: { en: "Follow the Gandhis", hi: "Gandhis को फॉलो करें" },
+ftX:   { en: "Follow on X",  hi: "X पर फॉलो करें" },
 ftLI:  { en: "Follow on LinkedIn",   hi: "लिंक्डइन पर फॉलो करें" },
 ftIG: { en: "Follow on Instagram", hi: "इंस्टाग्राम पर फॉलो करें" },
 ftWA: { en: "Share on WhatsApp", hi: "व्हाट्सएप पर शेयर करें" },
