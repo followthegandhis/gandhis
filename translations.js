@@ -1,12 +1,12 @@
 
 // ============================================================
 //  GANDHIS.CO — translations.js
-//  Edition #8 · 30 December 2026
-//  Updated: 30-Dec-2026 8:00 PM IST
-//  ALL data-k keys from index.html are mapped here
+//  Edition #9 · 31 December 2026
+//  Updated: 31-Dec-2026 8:00 PM IST
+//  FII/DII PLACEHOLDERS: Search "FIITBD" to update later
 // ============================================================
 
-var GANDHIS_CONFIG = { edition: 8, date: "2026-12-30" };
+var GANDHIS_CONFIG = { edition: 9, date: "2026-12-31" };
 
 var T = {
 
@@ -24,26 +24,26 @@ var T = {
   tab4:       { en: "ABOUT",          hi: "हमारे बारे में" },
 
   // ── DATE & EDITION ──────────────────────────────────────
-  date:       { en: "Wednesday, 30 December 2026",  hi: "बुधवार, 30 दिसंबर 2026" },
-  edition:    { en: "EDITION #8 · 8:00 PM IST",     hi: "संस्करण #8 · रात 8:00 बजे IST" },
+  date:       { en: "Thursday, 31 December 2026",   hi: "गुरुवार, 31 दिसंबर 2026" },
+  edition:    { en: "EDITION #9 · 8:00 PM IST",     hi: "संस्करण #9 · रात 8:00 बजे IST" },
 
   // ── VERDICT ─────────────────────────────────────────────
   verdict: {
-    en: "Second straight day of open-high-crash-low — Sensex rallied 700 pts on crude falling to $88, then reversed to close 636 pts down. Metal (-2.24%) was the worst sector. Realty was the sole survivor. BSE stock crashed 6.3%. 76% of stocks fell. Markets stare at first annual loss in 11 years.",
-    hi: "लगातार दूसरे दिन ओपन-हाई-क्रैश-लो — सेंसेक्स क्रूड $88 गिरने पर 700 अंक चढ़ा, फिर पलटकर 636 अंक गिरा। मेटल (-2.24%) सबसे खराब सेक्टर रहा। रियल्टी अकेला बचा। BSE शेयर 6.3% टूटा। 76% शेयर गिरे। बाजार 11 साल में पहले सालाना नुकसान की ओर।"
+    en: "2026's final session ended on a high — Sensex jumped 703 pts, Nifty reclaimed 25,300. Metal surged 2.6% as copper rallied. But the year ends in red — Nifty down ~3%, snapping a 10-year winning streak. Brent surged 5% on Iran/Hormuz fears. Pharma was the only loser. 61% stocks rose.",
+    hi: "2026 का आखिरी सत्र तेजी से बंद — सेंसेक्स 703 अंक उछला, निफ्टी ने 25,300 पुनः हासिल किया। कॉपर रैली पर मेटल 2.6% उछला। लेकिन साल लाल निशान पर बंद — निफ्टी ~3% गिरा, 10 साल की जीत का सिलसिला टूटा। ईरान/होर्मुज़ भय पर ब्रेंट 5% उछला। फार्मा एकमात्र लूज़र। 61% शेयर बढ़े।"
   },
 
   // ── SECTOR STRIP ────────────────────────────────────────
   sectorlabel: { en: "Where the Money Went →", hi: "पैसा कहाँ गया →" },
 
-  // ── GAUGES ──────────────────────────────────────────────
+  // ── GAUGES (FII/DII — FIITBD placeholders) ──────────────
   gFII:         { en: "FII",      hi: "FII" },
   gDII:         { en: "DII",      hi: "DII" },
   gBreadth:     { en: "Breadth",  hi: "ब्रेड्थ" },
-  gFIItag:      { en: "SOLD ₹369 CR",       hi: "₹369 CR बेचे" },
-  gDIItag:      { en: "BOUGHT ₹2,479 CR",   hi: "₹2,479 CR खरीदे" },
-  gBreadthtag:  { en: "76% STOCKS FELL",     hi: "76% शेयर गिरे" },
-  gVIXtag:      { en: "VIX 13.36",           hi: "VIX 13.36" },
+  gFIItag:      { en: "FIITBD",              hi: "FIITBD" },
+  gDIItag:      { en: "DIITBD",              hi: "DIITBD" },
+  gBreadthtag:  { en: "61% STOCKS ROSE",     hi: "61% शेयर बढ़े" },
+  gVIXtag:      { en: "VIX 13.35",           hi: "VIX 13.35" },
 
   // ── CTA BUTTON ──────────────────────────────────────────
   ctaMovers:  { en: "📈 SEE TOP MOVERS BY INDEX →", hi: "📈 इंडेक्स के टॉप मूवर्स देखें →" },
@@ -51,81 +51,82 @@ var T = {
   // ── CARD 1 — WHERE THE MONEY MOVED ──────────────────────
   c1label:   { en: "Where the Money Moved", hi: "पैसा कहाँ गया" },
   c1head: {
-    en: "Metal Melted, Realty Stood Alone — Second Day of Morning Rally, Afternoon Carnage",
-    hi: "मेटल पिघला, रियल्टी अकेला खड़ा — दूसरे दिन सुबह तेजी, दोपहर कत्लेआम"
+    en: "Metal Roared Back +2.6%, Pharma Was the Lone Loser — 2026 Ends With a Relief Rally",
+    hi: "मेटल +2.6% गरजा, फार्मा अकेला लूज़र — 2026 राहत रैली के साथ बंद"
   },
   c1body: {
-    en: "Sensex rallied 700 pts in the morning as Brent crude fell to ~$88. But the rally evaporated by noon. Metal (-2.24%) was the worst sector, followed by FMCG (-1.81%). Realty (+0.04%) was the only sector in green.",
-    hi: "ब्रेंट क्रूड ~$88 गिरने पर सेंसेक्स सुबह 700 अंक चढ़ा। लेकिन दोपहर तक तेजी गायब हो गई। मेटल (-2.24%) सबसे खराब सेक्टर रहा, उसके बाद FMCG (-1.81%)। रियल्टी (+0.04%) एकमात्र हरा सेक्टर रहा।"
+    en: "Metal surged 2.6% as copper prices rallied globally. Realty and Auto gained 1-2%. FMCG added 0.62%, IT rose 0.41%. Pharma was the only sector in red, falling 1.2%. A broad-based rally to close the year.",
+    hi: "वैश्विक कॉपर रैली पर मेटल 2.6% उछला। रियल्टी और ऑटो 1-2% बढ़े। FMCG 0.62% और IT 0.41% चढ़ा। फार्मा एकमात्र लाल सेक्टर, 1.2% गिरा। साल बंद करने के लिए व्यापक रैली।"
   },
   c1insight:     { en: "Educational Context", hi: "शैक्षिक संदर्भ" },
   c1insightbody: {
-    en: "When crude falls but markets still crash, the selling is structural — not event-driven. Institutions are de-risking before year-end.",
-    hi: "जब क्रूड गिरे लेकिन बाजार फिर भी टूटे, तो बिकवाली संरचनात्मक है — घटना-आधारित नहीं। संस्थान साल के अंत से पहले जोखिम कम कर रहे हैं।"
+    en: "Yesterday Metal was the worst sector (-2.24%). Today it's the best (+2.6%). This is classic year-end window dressing — fund managers rebalancing portfolios before the books close.",
+    hi: "कल मेटल सबसे खराब सेक्टर था (-2.24%)। आज सबसे अच्छा (+2.6%)। यह क्लासिक साल के अंत की विंडो ड्रेसिंग है — फंड मैनेजर बुक्स बंद होने से पहले पोर्टफोलियो रीबैलेंस कर रहे हैं।"
   },
 
   // ── CARD 2 — THE SIGNAL ─────────────────────────────────
   c2label:   { en: "The Signal", hi: "सिग्नल" },
   c2head: {
-    en: "BSE Crashed 6.3% — Exchange Darling Meets Year-End Profit Booking",
-    hi: "BSE 6.3% टूटा — एक्सचेंज डार्लिंग को साल के अंत में प्रॉफिट बुकिंग का झटका"
+    en: "BSE Bounced Back After Yesterday's 6.3% Crash — UltraTech and Sun Pharma Led Losers",
+    hi: "BSE कल के 6.3% क्रैश के बाद उछला — अल्ट्राटेक और सन फार्मा टॉप लूज़र"
   },
   c2body: {
-    en: "BSE was the worst Nifty stock, crashing 6.30%. Shriram Finance (-4.06%) and Tata Consumer (-3.52%) followed. Power Grid (+2.62%) led gainers with UltraTech (+2.39%) and Bajaj Finance (+2.30%).",
-    hi: "BSE सबसे खराब निफ्टी स्टॉक रहा, 6.30% टूटा। श्रीराम फाइनेंस (-4.06%) और टाटा कंज्यूमर (-3.52%) पीछे रहे। पावर ग्रिड (+2.62%) ने गेनर्स की अगुवाई की, अल्ट्राटेक (+2.39%) और बजाज फाइनेंस (+2.30%) के साथ।"
+    en: "BSE and Bajaj Auto led Nifty gainers after yesterday's sharp falls. UltraTech Cement dropped over 3%, Sun Pharma and Grasim were among the worst losers. 35 of 50 Nifty stocks closed green.",
+    hi: "कल की तेज गिरावट के बाद BSE और बजाज ऑटो निफ्टी गेनर्स में आगे। अल्ट्राटेक सीमेंट 3%+ गिरा, सन फार्मा और ग्रासिम सबसे खराब लूज़र में। 50 में से 35 निफ्टी स्टॉक हरे बंद।"
   },
   c2insight:     { en: "What the Data Shows", hi: "डेटा क्या दिखाता है" },
   c2insightbody: {
-    en: "BSE stock had rallied 40%+ in 2026 on volumes growth. Today's crash is classic year-end profit booking in momentum names.",
-    hi: "BSE शेयर 2026 में वॉल्यूम ग्रोथ पर 40%+ चढ़ा था। आज की गिरावट मोमेंटम शेयरों में क्लासिक साल के अंत की प्रॉफिट बुकिंग है।"
+    en: "35 of 50 Nifty stocks gained — the best breadth in 3 sessions. But this is a year-end bounce, not a trend reversal. Watch January's first week for the real signal.",
+    hi: "50 में से 35 निफ्टी स्टॉक बढ़े — 3 सत्रों में सबसे अच्छी ब्रेड्थ। लेकिन यह साल के अंत का उछाल है, ट्रेंड रिवर्सल नहीं। असली सिग्नल के लिए जनवरी का पहला हफ्ता देखें।"
   },
 
   // ── CARD 3 — THE DATA POINT ─────────────────────────────
   c3label:   { en: "The Data Point", hi: "डेटा पॉइंट" },
   c3head: {
-    en: "76% Stocks Fell — Breadth Collapsed Even Harder Than Yesterday",
-    hi: "76% शेयर गिरे — ब्रेड्थ कल से भी ज्यादा टूटी"
+    en: "61% Stocks Rose — Breadth Flipped Positive After Two Days of Carnage",
+    hi: "61% शेयर बढ़े — दो दिन के कत्लेआम के बाद ब्रेड्थ पॉजिटिव"
   },
   c3body: {
-    en: "2,779 stocks declined vs just 899 advances. India VIX rose 1.98% to 13.36. Smallcaps fell ~2%, midcaps ~1%. The damage beneath the headline index is accelerating.",
-    hi: "2,779 शेयर गिरे बनाम सिर्फ 899 बढ़े। इंडिया VIX 1.98% बढ़कर 13.36 हुआ। स्मॉलकैप ~2% गिरे, मिडकैप ~1%। हेडलाइन इंडेक्स के नीचे नुकसान तेज हो रहा है।"
+    en: "2,503 stocks advanced vs 1,599 declines on BSE. India VIX eased 0.37% to 13.35. After 56% and 76% stocks falling the previous two days, today's 61% positive breadth was a welcome reversal.",
+    hi: "BSE पर 2,503 शेयर बढ़े बनाम 1,599 गिरे। इंडिया VIX 0.37% घटकर 13.35 हुआ। पिछले दो दिन 56% और 76% शेयर गिरने के बाद, आज की 61% पॉजिटिव ब्रेड्थ स्वागत योग्य पलटाव था।"
   },
   c3insight:     { en: "Why Breadth Matters", hi: "ब्रेड्थ क्यों मायने रखती है" },
   c3insightbody: {
-    en: "Yesterday 56% stocks fell. Today 76%. The breadth deterioration is accelerating — this is not a healthy market hiding behind heavyweight indices.",
-    hi: "कल 56% शेयर गिरे थे। आज 76%। ब्रेड्थ में गिरावट तेज हो रही है — यह हैवीवेट इंडेक्स के पीछे छिपा स्वस्थ बाजार नहीं है।"
+    en: "Three-day breadth sequence: 56% fell → 76% fell → 61% rose. The reversal is encouraging but one green day doesn't erase two days of damage. January will tell the real story.",
+    hi: "तीन दिन का ब्रेड्थ क्रम: 56% गिरे → 76% गिरे → 61% बढ़े। पलटाव उत्साहजनक है लेकिन एक हरा दिन दो दिन के नुकसान को नहीं मिटाता। जनवरी असली कहानी बताएगा।"
   },
 
-  // ── CARD 4 — THE FLOW ───────────────────────────────────
+
+  // ── CARD 4 — THE FLOW (FIITBD placeholders) ─────────────
   c4label:   { en: "The Flow", hi: "फ्लो" },
   c4head: {
-    en: "FIIs Sold ₹369 Cr, DIIs Bought ₹2,479 Cr — Back to the Familiar Pattern",
-    hi: "FII ने ₹369 Cr बेचे, DII ने ₹2,479 Cr खरीदे — वापस पुराने पैटर्न पर"
+    en: "FIITBD — Year-End Flows Awaited as 2026 Books Close",
+    hi: "FIITBD — 2026 की बुक्स बंद होते हुए साल के अंत के फ्लो का इंतज़ार"
   },
   c4body: {
-    en: "Yesterday's FII buying was an expiry-day anomaly. Today FIIs flipped back to selling (-₹369 Cr). DIIs resumed their cushioning role with +₹2,479 Cr. The familiar tug-of-war is back.",
-    hi: "कल की FII खरीदारी एक्सपायरी-डे की विसंगति थी। आज FII वापस बिकवाली पर (-₹369 Cr)। DII ने अपनी सहारा भूमिका फिर संभाली +₹2,479 Cr के साथ। परिचित रस्साकशी वापस आ गई।"
+    en: "FII/DII data for 31 Dec awaited. December month-to-date: FII net +₹995 Cr, DII net +₹38,107 Cr. For the full year, FIIs were net sellers of over ₹1 lakh crore while DIIs absorbed the selling with record buying.",
+    hi: "31 दिसंबर का FII/DII डेटा प्रतीक्षित। दिसंबर माह: FII नेट +₹995 Cr, DII नेट +₹38,107 Cr। पूरे साल FII ₹1 लाख करोड़+ के नेट सेलर रहे जबकि DII ने रिकॉर्ड खरीदारी से बिकवाली अवशोषित की।"
   },
   c4insight:     { en: "The Pattern", hi: "पैटर्न" },
   c4insightbody: {
-    en: "Don't read yesterday's FII buying as a trend change. Expiry days distort flows. Today confirms FIIs are still in exit mode heading into 2027.",
-    hi: "कल की FII खरीदारी को ट्रेंड बदलाव न समझें। एक्सपायरी दिन फ्लो को विकृत करते हैं। आज पुष्टि करता है कि FII 2027 में प्रवेश करते हुए अभी भी एग्जिट मोड में हैं।"
+    en: "2026 was the year DIIs became the market's backbone. FIIs sold relentlessly — crude above $85, US yields above 5%, and a strong dollar made India less attractive. DIIs filled every gap. That dynamic will define 2027 too.",
+    hi: "2026 वो साल था जब DII बाजार की रीढ़ बने। FII ने लगातार बेचा — क्रूड $85+, US यील्ड 5%+, और मजबूत डॉलर ने भारत को कम आकर्षक बनाया। DII ने हर गैप भरा। यही गतिशीलता 2027 को भी परिभाषित करेगी।"
   },
 
   // ── CARD 5 — THE CONTEXT ────────────────────────────────
   c5label:   { en: "The Context", hi: "संदर्भ" },
   c5head: {
-    en: "Crude Crashed to $88 But Markets Still Fell — The Problem Is Bigger Than Oil",
-    hi: "क्रूड $88 पर गिरा लेकिन बाजार फिर भी टूटे — समस्या तेल से बड़ी है"
+    en: "Brent Surged 5% on Iran/Hormuz Fears — Crude Ends 2026 Up ~50%, the Biggest Annual Gain in 5 Years",
+    hi: "ईरान/होर्मुज़ भय पर ब्रेंट 5% उछला — क्रूड 2026 में ~50% ऊपर, 5 साल की सबसे बड़ी सालाना तेजी"
   },
   c5body: {
-    en: "Brent fell 1.1% to ~$88 on rising US crude stockpiles. But markets couldn't hold gains. US 10Y yield at 5.10%, DXY at 106.77, and gold crashing to $3,542 — the macro squeeze continues.",
-    hi: "अमेरिकी क्रूड स्टॉकपाइल बढ़ने पर ब्रेंट 1.1% गिरकर ~$88 हुआ। लेकिन बाजार तेजी नहीं बचा सके। US 10Y यील्ड 5.10%, DXY 106.77, और सोना $3,542 पर टूटा — मैक्रो दबाव जारी है।"
+    en: "Brent surged 5.35% to ~$88.85 after fresh Houthi attacks on Saudi infrastructure and tanker strikes near Hormuz. US 10Y yield jumped above 5.14% (+7bps). Gold fell to ~$3,530, heading for worst year since 2013. DXY strengthened. The macro headwinds that defined 2026 intensified on the last day.",
+    hi: "सऊदी इंफ्रास्ट्रक्चर पर हूती हमलों और होर्मुज़ के पास टैंकर स्ट्राइक के बाद ब्रेंट 5.35% उछलकर ~$88.85 हुआ। US 10Y यील्ड 5.14% (+7bps) के ऊपर। सोना ~$3,530 पर, 2013 के बाद सबसे खराब साल। DXY मजबूत। 2026 को परिभाषित करने वाली मैक्रो बाधाएं आखिरी दिन और तेज हुईं।"
   },
   c5insight:     { en: "Why These Numbers Matter", hi: "ये नंबर क्यों मायने रखते हैं" },
   c5insightbody: {
-    en: "When crude falls and markets still sell off, the problem isn't oil — it's year-end institutional de-risking, rising US yields, and a strong dollar pulling capital out of emerging markets.",
-    hi: "जब क्रूड गिरे और बाजार फिर भी बिके, तो समस्या तेल नहीं — साल के अंत में संस्थागत जोखिम कम करना, बढ़ती US यील्ड, और मजबूत डॉलर उभरते बाजारों से पूंजी खींच रहा है।"
+    en: "Crude up 50% in 2026. US 10Y above 5%. Gold's worst year in a decade. These three numbers tell you everything about why Nifty snapped its 10-year winning streak. India imports 85% of its oil — every $1 rise in crude widens the current account deficit.",
+    hi: "2026 में क्रूड 50% ऊपर। US 10Y 5% से ऊपर। सोने का एक दशक का सबसे खराब साल। ये तीन नंबर बताते हैं क्यों निफ्टी की 10 साल की जीत का सिलसिला टूटा। भारत 85% तेल आयात करता है — क्रूड में हर $1 की बढ़त चालू खाता घाटा बढ़ाती है।"
   },
 
   // ── TOP MOVERS TAB ──────────────────────────────────────
@@ -135,23 +136,25 @@ var T = {
 
   // ── WEEKLY TAB ──────────────────────────────────────────
   wkTitle:       { en: "Week of 29 December 2026",       hi: "29 दिसंबर 2026 का सप्ताह" },
-  wkSub:         { en: "2 trading sessions · Week in progress", hi: "2 ट्रेडिंग सत्र · सप्ताह जारी" },
+  wkSub:         { en: "3 trading sessions · Final week of 2026", hi: "3 ट्रेडिंग सत्र · 2026 का आखिरी सप्ताह" },
   wkNifty:       { en: "NIFTY WEEKLY",                    hi: "निफ्टी साप्ताहिक" },
   wkSector:      { en: "STRONGEST SECTOR",                hi: "सबसे मजबूत सेक्टर" },
-  wkSectorNote:  { en: "Only green sector on Day 2",      hi: "दिन 2 पर एकमात्र हरा सेक्टर" },
+  wkSectorNote:  { en: "Metal bounced from worst to best on Day 3", hi: "दिन 3 पर मेटल सबसे खराब से सबसे अच्छा" },
   wkFII:         { en: "FII WEEKLY",                      hi: "FII साप्ताहिक" },
-  wkFIInote:     { en: "Net buyer for the week so far",   hi: "इस सप्ताह अब तक नेट खरीदार" },
+  wkFIInote:     { en: "Mixed week — bought Day 1, sold Day 2, Day 3 TBD", hi: "मिश्रित सप्ताह — दिन 1 खरीदा, दिन 2 बेचा, दिन 3 TBD" },
   wkDII:         { en: "DII WEEKLY",                      hi: "DII साप्ताहिक" },
-  wkDIInote:     { en: "Resumed buying on Day 2",         hi: "दिन 2 पर खरीदारी फिर शुरू" },
+  wkDIInote:     { en: "Sold Day 1, bought Day 2, Day 3 TBD", hi: "दिन 1 बेचा, दिन 2 खरीदा, दिन 3 TBD" },
   wkRotation:    { en: "Daily Rotation — Who Led, Who Lagged", hi: "दैनिक रोटेशन — कौन आगे, कौन पीछे" },
   wkInsight:     { en: "The Week in One Line",            hi: "एक लाइन में सप्ताह" },
   wkInsightBody: {
-    en: "FIIs sold ₹369 Cr · Breadth 76% negative · Sensex crashed 1,350 pts from day's high",
-    hi: "FII ने ₹369 Cr बेचे · ब्रेड्थ 76% नकारात्मक · सेंसेक्स दिन के हाई से 1,350 अंक टूटा"
+    en: "2026 ended with Nifty down ~3% for the year — first annual loss in a decade. Metal and Pharma traded places daily. Crude surged 5% on the last day.",
+    hi: "2026 निफ्टी साल में ~3% गिरकर बंद — एक दशक में पहला सालाना नुकसान। मेटल और फार्मा ने रोज़ जगह बदली। आखिरी दिन क्रूड 5% उछला।"
   },
 
   // ── ARCHIVE TAB ─────────────────────────────────────────
   archTitle:  { en: "Past Editions",  hi: "पिछले संस्करण" },
+  arch31h:    { en: "2026's final session — Sensex jumped 703 pts. Metal surged 2.6%. Nifty snapped 10-year winning streak, ends year down ~3%.", hi: "2026 का आखिरी सत्र — सेंसेक्स 703 अंक उछला। मेटल 2.6% उछला। निफ्टी की 10 साल की जीत टूटी, साल ~3% गिरकर बंद।" },
+  arch31p:    { en: "Brent surged 5% on Hormuz fears · 61% stocks rose · Pharma only loser", hi: "होर्मुज़ भय पर ब्रेंट 5% उछला · 61% शेयर बढ़े · फार्मा एकमात्र लूज़र" },
   arch30h:    { en: "Metal melted (-2.24%), Realty sole survivor. BSE crashed 6.3%. 76% stocks fell. Sensex down 636 pts.", hi: "मेटल पिघला (-2.24%), रियल्टी अकेला बचा। BSE 6.3% टूटा। 76% शेयर गिरे। सेंसेक्स 636 अंक गिरा।" },
   arch30p:    { en: "FIIs sold ₹369 Cr · Breadth 76% negative · Sensex crashed 1,350 pts from day's high", hi: "FII ने ₹369 Cr बेचे · ब्रेड्थ 76% नकारात्मक · सेंसेक्स दिन के हाई से 1,350 अंक टूटा" },
   arch29h:    { en: "Monthly expiry bloodbath. PSU Banks crashed 1.5%. FIIs bought, DIIs sold — roles reversed.", hi: "मासिक एक्सपायरी कत्लेआम। PSU बैंक 1.5% टूटे। FII ने खरीदा, DII ने बेचा — भूमिकाएं बदलीं।" },
