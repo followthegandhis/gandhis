@@ -4,7 +4,7 @@
    Edition #10 · 1 January 2027
    ═══════════════════════════════════════════════════════ */
 
-var GANDHIS_CONFIG = { edition: 10 };
+var GANDHIS_CONFIG = { edition: 10, date: "2027-01-01" };
 
 var T = {
 
