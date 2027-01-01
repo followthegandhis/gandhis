@@ -40,8 +40,8 @@ var T = {
   gFII:         { en: "FII",      hi: "FII" },
   gDII:         { en: "DII",      hi: "DII" },
   gBreadth:     { en: "Breadth",  hi: "ब्रेड्थ" },
-  gFIItag:      { en: "FIITBD",              hi: "FIITBD" },
-  gDIItag:      { en: "DIITBD",              hi: "DIITBD" },
+  gFIItag: { en: "BOUGHT ₹1,493 CR", hi: "₹1,493 CR खरीदे" },
+  gDIItag: { en: "BOUGHT ₹1,283 CR", hi: "₹1,283 CR खरीदे" },
   gBreadthtag:  { en: "61% STOCKS ROSE",     hi: "61% शेयर बढ़े" },
   gVIXtag:      { en: "VIX 13.35",           hi: "VIX 13.35" },
 
@@ -100,12 +100,12 @@ var T = {
   // ── CARD 4 — THE FLOW (FIITBD placeholders) ─────────────
   c4label:   { en: "The Flow", hi: "फ्लो" },
   c4head: {
-    en: "FIITBD — Year-End Flows Awaited as 2026 Books Close",
-    hi: "FIITBD — 2026 की बुक्स बंद होते हुए साल के अंत के फ्लो का इंतज़ार"
+    en: "FIIs Bought ₹1,493 Cr, DIIs Bought ₹1,283 Cr — A Rare Double-Positive to Close 2026",
+    hi: "FII ने ₹1,493 Cr खरीदे, DII ने ₹1,283 Cr खरीदे — 2026 बंद करने के लिए दुर्लभ डबल-पॉजिटिव"
   },
   c4body: {
-    en: "FII/DII data for 31 Dec awaited. December month-to-date: FII net +₹995 Cr, DII net +₹38,107 Cr. For the full year, FIIs were net sellers of over ₹1 lakh crore while DIIs absorbed the selling with record buying.",
-    hi: "31 दिसंबर का FII/DII डेटा प्रतीक्षित। दिसंबर माह: FII नेट +₹995 Cr, DII नेट +₹38,107 Cr। पूरे साल FII ₹1 लाख करोड़+ के नेट सेलर रहे जबकि DII ने रिकॉर्ड खरीदारी से बिकवाली अवशोषित की।"
+    en: "FIIs bought ₹1,493 Cr and DIIs bought ₹1,283 Cr — both buying on the last day. December final: FII net +₹2,488 Cr (rare monthly positive), DII net +₹39,390 Cr. For the full year, FIIs were net sellers of over ₹1 lakh crore while DIIs absorbed with record buying."
+    hi: "FII ने ₹1,493 Cr और DII ने ₹1,283 Cr खरीदे — दोनों ने आखिरी दिन खरीदा। दिसंबर अंतिम: FII नेट +₹2,488 Cr (दुर्लभ मासिक पॉजिटिव), DII नेट +₹39,390 Cr। पूरे साल FII ₹1 लाख करोड़+ के नेट सेलर रहे जबकि DII ने रिकॉर्ड खरीदारी से अवशोषित किया।"
   },
   c4insight:     { en: "The Pattern", hi: "पैटर्न" },
   c4insightbody: {
